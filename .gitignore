@@ -17,3 +17,7 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Local AWS IAM policy documents
+trust-policy.json
+ecr-policy.json
