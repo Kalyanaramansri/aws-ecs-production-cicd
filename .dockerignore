@@ -1,0 +1,13 @@
+.git/
+.github/
+.terraform/
+modules/
+architecture/
+screenshots/
+*.tf
+*.tfstate*
+*.tfvars
+.terraform.lock.hcl
+README.md
+trust-policy.json
+ecr-policy.json

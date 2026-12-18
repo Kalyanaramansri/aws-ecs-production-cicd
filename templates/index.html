@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Primary Meta Tags -->
+    <title>Advanced Web Application Template</title>
+    <meta name="title" content="Advanced Web Application Template">
+    <meta name="description" content="A robust, accessible, and high-performance HTML5 boilerplate for modern web apps.">
+    <meta name="author" content="Your Name / Organization">
+    <link rel="canonical" href="https://www.yourwebsite.com/">
+
+    <!-- Performance & Resource Hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.yourwebsite.com/">
+    <meta property="og:title" content="Advanced Web Application Template">
+    <meta property="og:description" content="A robust, accessible, and high-performance HTML5 boilerplate.">
+    <meta property="og:image" content="https://www.yourwebsite.com/assets/og-image.jpg">
+
+    <!-- Favicon & Theme Colors -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Stylesheet -->
+    <style>
+        /* Modern CSS Reset & Custom Properties */
+        :root {
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --color-bg: #0f172a;
+            --color-surface: #1e293b;
+            --color-text: #f8fafc;
+            --color-text-muted: #94a3b8;
+            --color-primary: #38bdf8;
+            --color-primary-hover: #0ea5e9;
+            --color-border: #334155;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1200px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a:focus {
+            color: var(--color-primary);
+        }
+
+        /* Main Content Grid Layout */
+        .site-main {
+            flex: 1;
+            padding: 4rem 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-content h1 span {
+            color: var(--color-primary);
+        }
+
+        .hero-content p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Interactive Card Component */
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary);
+            color: var(--color-bg);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--color-border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Progressive Enhancement Class */
+        .no-js .js-only {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip link for keyboard accessibility -->
+    <a href="#main-content" class="skip-link" style="position: absolute; left: -9999px; z-index: 999; padding: 1rem; background: var(--color-primary); color: var(--color-bg);">Skip to main content</a>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">ApexApp</a>
+            <nav aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="site-main">
+        <div class="container">
+            <section class="hero-grid">
+                <div class="hero-content">
+                    <h1>Engineered for <span>devops skills </span> to get hire</h1>
+                    <p>A production-ready foundation built with semantic markup, modern CSS architecture, and a scalable vanilla JavaScript framework blueprint.</p>
+                    <button id="action-btn" class="btn">Initialize Action</button>
+                </div>
+                <div class="hero-card">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">System Status</h3>
+                        <p id="status-text" style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Waiting for user interaction...</p>
+                        <div style="height: 6px; width: 100%; background: var(--color-border); border-radius: 3px; overflow: hidden;">
+                            <div id="progress-bar" style="height: 100%; width: 0%; background: var(--color-primary); transition: width 0.6s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year">2026</span> ApexApp. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Layer -->
+    <script>
+        // Remove 'no-js' class for progressive enhancement styling
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+
+        // Dynamic Year Injection
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Advanced Interactive Demonstration
+        document.addEventListener('DOMContentLoaded', () => {
+            const actionBtn = document.getElementById('action-btn');
+            const statusText = document.getElementById('status-text');
+            const progressBar = document.getElementById('progress-bar');
+
+            let isProcessing = false;
+
+            actionBtn.addEventListener('click', () => {
+                if (isProcessing) return;
+                isProcessing = true;
+                
+                actionBtn.disabled = true;
+                actionBtn.style.opacity = '0.7';
+                statusText.textContent = 'Processing execution loop...';
+                progressBar.style.width = '45%';
+
+                setTimeout(() => {
+                    progressBar.style.width = '100%';
+                    statusText.textContent = 'Execution completed successfully!';
+                    actionBtn.textContent = 'Reset State';
+                    actionBtn.disabled = false;
+                    actionBtn.style.opacity = '1';
+                    isProcessing = false;
+                }, 1200);
+            });
+        });
+    </script>
+</body>
+</html>
