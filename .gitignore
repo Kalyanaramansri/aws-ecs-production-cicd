@@ -1,23 +1,15 @@
-# Terraform
-.terraform/
+# Terraform state
 *.tfstate
 *.tfstate.*
-*.tfvars
-*.tfvars.json
+.terraform/
+.terraform.lock.hcl.backup
 crash.log
-crash.*.log
+
+# Terraform variable files
+*.tfvars
+!terraform.tfvars.example
 
 # Secrets
 .env
 *.pem
 *.key
-
-# Terraform override files
-override.tf
-override.tf.json
-*_override.tf
-*_override.tf.json
-
-# Local AWS IAM policy documents
-trust-policy.json
-ecr-policy.json

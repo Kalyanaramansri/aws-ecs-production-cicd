@@ -61,10 +61,9 @@ resource "aws_iam_role_policy_attachment" "ecs_execution" {
 module "ecs" {
   source = "./modules/ecs"
 
-  execution_role_arn = aws_iam_role.ecs_execution_role.arn
-  container_image    = var.container_image
-
-  private_subnet_ids    = module.vpc.private_subnet_ids
+  execution_role_arn    = aws_iam_role.ecs_execution_role.arn
+  container_image       = var.container_image
+  public_subnet_ids     = module.vpc.public_subnet_ids
   ecs_security_group_id = module.vpc.ecs_security_group_id
   target_group_arn      = module.alb.target_group_arn
 
